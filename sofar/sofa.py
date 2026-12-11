@@ -1173,6 +1173,37 @@ class Sofa():
             error_msg += "Detected variables of wrong shape:\n"
             error_msg += current_error
 
+        # verify string dimension 'S' is the last dimension (AES69 Sec. 4.5)
+        current_error = ""
+        for key in keys:
+            if self._convention[key]["type"] != "string":
+                continue
+            dimensions = self._convention[key]["dimensions"]
+            all_dims = [
+                dim.upper()
+                for dim in dimensions.replace(" ", "").split(",")
+                if dim
+            ]
+            matched_dim = self._dimensions.get(key)
+            dims_to_check = [matched_dim] if matched_dim else all_dims
+            has_s = any("S" in dim for dim in all_dims)
+            misplaced_s = any(
+                "S" in dim and (not dim.endswith("S") or "S" in dim[:-1])
+                for dim in dims_to_check
+            )
+            if not has_s or misplaced_s:
+                current_error += (
+                    f"- {key} has invalid string dimensions '{dimensions}'. "
+                    "The string dimension 'S' must be the last dimension\n"
+                )
+
+        if current_error:
+            error_msg += (
+                "Detected string variables with invalid string dimension "
+                "'S':\n"
+            )
+            error_msg += current_error
+
         # ---------------------------------------------------------------------
         # 6. check restrictions on the content of SOFA files
         rules, unit_aliases, deprecations, _ = self._verification_rules()
