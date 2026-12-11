@@ -1179,11 +1179,17 @@ class Sofa():
             if self._convention[key]["type"] != "string":
                 continue
             dimensions = self._convention[key]["dimensions"]
-            invalid_dims = [
-                dim for dim in dimensions.replace(" ", "").split(",")
-                if not dim.upper().endswith("S") or "S" in dim.upper()[:-1]
+            dims = [
+                dim.upper()
+                for dim in dimensions.replace(" ", "").split(",")
+                if dim
             ]
-            if invalid_dims:
+            has_s = any("S" in dim for dim in dims)
+            misplaced_s = any(
+                "S" in dim and (not dim.endswith("S") or "S" in dim[:-1])
+                for dim in dims
+            )
+            if not has_s or misplaced_s:
                 current_error += (
                     f"- {key} has invalid string dimensions '{dimensions}'. "
                     "The string dimension 'S' must be the last dimension\n"
