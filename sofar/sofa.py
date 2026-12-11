@@ -1179,15 +1179,17 @@ class Sofa():
             if self._convention[key]["type"] != "string":
                 continue
             dimensions = self._convention[key]["dimensions"]
-            dims = [
+            all_dims = [
                 dim.upper()
                 for dim in dimensions.replace(" ", "").split(",")
                 if dim
             ]
-            has_s = any("S" in dim for dim in dims)
+            matched_dim = self._dimensions.get(key)
+            dims_to_check = [matched_dim] if matched_dim else all_dims
+            has_s = any("S" in dim for dim in all_dims)
             misplaced_s = any(
                 "S" in dim and (not dim.endswith("S") or "S" in dim[:-1])
-                for dim in dims
+                for dim in dims_to_check
             )
             if not has_s or misplaced_s:
                 current_error += (
