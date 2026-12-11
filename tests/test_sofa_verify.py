@@ -478,3 +478,23 @@ def test_preliminary_conventions_version():
 
     with pytest.warns(UserWarning, match="Detected preliminary"):
         sf.Sofa("SingleRoomDRIR", version="0.3")
+
+
+@pytest.mark.parametrize("dimensions", ["SM", "MSR", "M", "SMS"])
+def test_string_dimension_must_be_last(dimensions):
+    """AES69 Sec. 4.5: string dimension 'S' must be the last dimension."""
+    sofa = sf.Sofa("GeneralFIR")
+    sofa.add_variable("CustomString", "abc", "string", dimensions)
+    with pytest.raises(
+        ValueError,
+        match="The string dimension 'S' must be the last dimension",
+    ):
+        sofa.verify()
+
+
+def test_string_dimension_last_valid():
+    """Valid string dimensions ending in 'S' pass verification."""
+    sofa = sf.Sofa("GeneralFIR")
+    sofa.add_variable("CustomString", "abc", "string", "MS")
+    assert sofa.verify(issue_handling="return") is None
+
