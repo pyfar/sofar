@@ -163,7 +163,10 @@ def _read_netcdf(filename, verify, verbose, mode):
         # load data
         for var in file.variables.keys():
 
-            value = _format_value_from_netcdf(file[var][:], var)
+            encoding = (file[var].getncattr("_Encoding")
+                        if "_Encoding" in file[var].ncattrs() else "utf-8")
+            value = _format_value_from_netcdf(
+                file[var][:], var, encoding=encoding)
             all_attr.append(var.replace(".", "_"))
 
             if hasattr(sofa, var.replace(".", "_")):
@@ -175,7 +178,10 @@ def _read_netcdf(filename, verify, verbose, mode):
                 # 'string'. To be user friendly, sofar reads netCDF data of
                 # type 'char' ("S1") and 'string' (str).
                 # (the datatype of 'string' is a VLType but its dtype is str)
-                if file[var].dtype in ["S1", str]:
+                if file[var].dtype == str:
+                    dimensions += "S"
+                    dtype = "string"
+                elif file[var].dtype == "S1":
                     dtype = "string"
                 else:
                     dtype = "double"
@@ -419,7 +425,7 @@ def _format_value_for_netcdf(value, key, dtype, dimensions, S):
     return value, netcdf_dtype
 
 
-def _format_value_from_netcdf(value, key):
+def _format_value_from_netcdf(value, key, encoding='utf-8'):
     """
     Format value from NETCDF4 file for saving in a SOFA object.
 
@@ -429,9 +435,11 @@ def _format_value_from_netcdf(value, key):
         The value to be formatted. Values that are not numpy arrays, e.g.,
         attributes returned as str by netCDF4, are returned unchanged.
         Character arrays of dtype ``S1`` (netCDF type ``char``) are decoded
-        as UTF-8 strings along the last dimension.
+        as strings along the last dimension using ``encoding``.
     key : str
         The variable name of the current value. Needed for verbose errors.
+    encoding : str
+        Encoding used to decode netCDF character data, default is 'utf-8'.
 
     Returns
     -------
@@ -462,7 +470,7 @@ def _format_value_from_netcdf(value, key):
                 value = np.zeros(value.shape[:-1], dtype="S1")
             else:
                 value = value.view(f"S{value.shape[-1]}")[..., 0]
-        value = np.atleast_1d(np.char.decode(value, "utf-8"))
+        value = np.atleast_1d(np.char.decode(value, encoding))
     elif value.dtype.kind in ["U", "O"]:
         # string arrays (netCDF type 'string')
         value = np.atleast_1d(np.asarray(value).astype("U"))

@@ -333,6 +333,26 @@ def test_read_netcdf_string():
     assert sofa_r.SourcePosition_Comment == text
     assert sofa_r.CustomStrings == text
     assert sofa_r._convention["CustomStrings"]["type"] == "string"
+    assert sofa_r._convention["CustomStrings"]["dimensions"] == "MS"
+
+
+def test_read_netcdf_character_encoding():
+    """Test decoding netCDF character variables using their _Encoding."""
+
+    temp_dir = TemporaryDirectory()
+    file = os.path.join(temp_dir.name, "encoded.sofa")
+
+    sofa = sf.Sofa("SimpleFreeFieldHRIR")
+    sf.write_sofa(file, sofa)
+
+    with Dataset(file, "a", format="NETCDF4") as nc:
+        nc.createDimension("L", 3)
+        variable = nc.createVariable("Legacy", "S1", ("L",))
+        variable[:] = np.frombuffer(b"M\xf6p", dtype="S1")
+        variable._Encoding = "latin-1"
+
+    sofa_r = sf.read_sofa(file, verify=False, verbose=False)
+    assert sofa_r.Legacy == "Möp"
 
 
 def test_format_value_for_netcdf():
