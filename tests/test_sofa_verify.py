@@ -492,8 +492,9 @@ def test_string_dimension_must_be_last(dimensions):
         sofa.verify()
 
 
-def test_string_dimension_last_valid():
+@pytest.mark.parametrize("dimensions", ["MS", "S"])
+def test_string_dimension_last_valid(dimensions):
     """Valid string dimensions ending in 'S' pass verification."""
     sofa = sf.Sofa("GeneralFIR")
-    sofa.add_variable("CustomString", "abc", "string", "MS")
+    sofa.add_variable("CustomString", "abc", "string", dimensions)
     assert sofa.verify(issue_handling="return") is None
