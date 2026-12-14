@@ -358,12 +358,17 @@ class Sofa():
 
             # information for attributes and scalars
             if self._convention[key]["type"] == "attribute" or \
-                    np.isscalar(value) or value.size == 1:
+                    self._convention[key]["type"] != "string" and \
+                    value.size == 1:
                 info_str += str(value) + "\n"
             # information for variables
             else:
                 # get shape and dimension
-                shape = value.shape
+                if self._convention[key]["type"] == "string":
+                    shape = self._get_size_and_shape_of_string_var(
+                        value, key)
+                else:
+                    shape = value.shape
                 dimension = self._dimensions[key]
 
                 # pad shape if required (trailing single dimensions are
@@ -379,7 +384,7 @@ class Sofa():
                 # add shape information
                 info_str += shape_verbose[:-2] + ")\n"
                 # add value information if not too much
-                if value.size < 7:
+                if np.size(value) < 7:
                     info_str += "  " + \
                         str(np.squeeze(value)).replace("\n", "\n  ") + "\n"
 
