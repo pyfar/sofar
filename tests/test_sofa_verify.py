@@ -497,4 +497,3 @@ def test_string_dimension_last_valid():
     sofa = sf.Sofa("GeneralFIR")
     sofa.add_variable("CustomString", "abc", "string", "MS")
     assert sofa.verify(issue_handling="return") is None
-

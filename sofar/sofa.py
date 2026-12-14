@@ -1175,25 +1175,18 @@ class Sofa():
 
         # verify string dimension 'S' is the last dimension (AES69 Sec. 4.5)
         current_error = ""
-        for key in keys:
+        for key, dimensions in self._dimensions.items():
             if self._convention[key]["type"] != "string":
                 continue
-            dimensions = self._convention[key]["dimensions"]
-            all_dims = [
-                dim.upper()
-                for dim in dimensions.replace(" ", "").split(",")
-                if dim
+            string_indices = [
+                i for i, char in enumerate(dimensions.upper()) if char == "S"
             ]
-            matched_dim = self._dimensions.get(key)
-            dims_to_check = [matched_dim] if matched_dim else all_dims
-            has_s = any("S" in dim for dim in all_dims)
-            misplaced_s = any(
-                "S" in dim and (not dim.endswith("S") or "S" in dim[:-1])
-                for dim in dims_to_check
-            )
-            if not has_s or misplaced_s:
+            string_dimension_last = [
+                i == (len(dimensions) - 1) for i in string_indices
+            ]
+            if not string_indices or not np.all(string_dimension_last):
                 current_error += (
-                    f"- {key} has invalid string dimensions '{dimensions}'. "
+                    f"- {key} has invalid dimensions '{dimensions}'. "
                     "The string dimension 'S' must be the last dimension\n"
                 )
 
