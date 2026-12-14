@@ -171,13 +171,18 @@ def test_inspect(capfd):
 
 def test_inspect_scalar_string_variable(capfd):
     sofa = sf.Sofa("GeneralTF")
-    sofa.add_variable("TestString", "test", "string", "S")
+    sofa.add_variable("TestString", "hello_var", "string", "S")
+    sofa.add_variable("ShortString", "hi", "string", "S")
+    sofa.add_attribute("GLOBAL_TestString", "attribute")
     sofa.inspect()
-    assert "TestString : test" in capfd.readouterr().out
+    out = capfd.readouterr().out
+    assert "TestString : (S=9)\n  hello_var\n" in out
+    assert "ShortString : (S=2)\n  hi\n" in out
+    assert "GLOBAL_TestString : attribute\n" in out
 
     sofa.TestString = "updated"
     sofa.inspect()
-    assert "TestString : updated" in capfd.readouterr().out
+    assert "TestString : (S=7)\n  updated\n" in capfd.readouterr().out
 
 
 def test_add_entry():
