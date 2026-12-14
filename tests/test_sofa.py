@@ -152,6 +152,7 @@ def test_inspect(capfd):
     file = os.path.join(temp_dir.name, "info.txt")
 
     sofa = sf.Sofa("SimpleFreeFieldHRIR")
+    sofa.add_variable('SOMEVAR', 'hello', 'string', 'S')
 
     # inspect file
     sofa.inspect(file)
@@ -159,6 +160,7 @@ def test_inspect(capfd):
     # check terminal output
     out, _ = capfd.readouterr()
     assert "GLOBAL_SOFAConventions : SimpleFreeFieldHRIR" in out
+    assert "SOMEVAR : hello" in out
     assert ("ReceiverPosition : (R=2, C=3, I=1)\n"
             "  [[ 0.    0.09  0.  ]\n"
             "   [ 0.   -0.09  0.  ]]") in out

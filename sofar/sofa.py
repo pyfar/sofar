@@ -357,7 +357,8 @@ class Sofa():
             value = getattr(self, key)
 
             # information for attributes and scalars
-            if self._convention[key]["type"] == "attribute" or value.size == 1:
+            if self._convention[key]["type"] == "attribute" or \
+                    np.isscalar(value) or value.size == 1:
                 info_str += str(value) + "\n"
             # information for variables
             else:
