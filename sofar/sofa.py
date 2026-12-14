@@ -1178,13 +1178,16 @@ class Sofa():
         for key, dimensions in self._dimensions.items():
             if self._convention[key]["type"] != "string":
                 continue
+            conv_dims = self._convention[key]["dimensions"].upper()
             string_indices = [
                 i for i, char in enumerate(dimensions.upper()) if char == "S"
             ]
             string_dimension_last = [
                 i == (len(dimensions) - 1) for i in string_indices
             ]
-            if not string_indices or not np.all(string_dimension_last):
+            if (
+                not string_indices and "S" not in conv_dims
+            ) or not np.all(string_dimension_last):
                 current_error += (
                     f"- {key} has invalid dimensions '{dimensions}'. "
                     "The string dimension 'S' must be the last dimension\n"
