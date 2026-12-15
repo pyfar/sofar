@@ -11,7 +11,7 @@ Fixed
 
 Removed
 ^^^^^^^
-- Support for python versions below 3.11 and netCDF4 versions below was removed 1.7.5 (PR #149)
+- Removed support for Python versions below 3.11 and netCDF4 versions below 1.7.5 (PR #149)
 
 1.3.0 (2026-08-27)
 ------------------
