@@ -37,6 +37,9 @@ jobs:
     steps:
       - checkout
       - run:
+          name: synchronize submodules
+          command: git submodule sync --recursive && git submodule update --recursive --init
+      - run:
           name: install build dependencies
           command: pip install ".[deploy]"
       - run:
