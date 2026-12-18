@@ -41,9 +41,9 @@ extensions in `Visual Studio Code <https://code.visualstudio.com/>`_ ...
 1. `Fork <https://docs.github.com/en/get-started/quickstart/fork-a-repo/>`_ the `sofar` repo on GitHub.
 2. Clone your fork locally and cd into the sofar directory::
 
-    $ git clone https://github.com/YOUR_USERNAME/sofar.git
+    $ git clone --recursive https://github.com/YOUR_USERNAME/sofar.git
     $ cd sofar
-   
+
    Note that some graphical Git interfaces can not do the recursive clone. If the folder sofar/sofa_conventions is empty try::
 
     $ git submodule update --init

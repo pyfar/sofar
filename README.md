@@ -20,6 +20,7 @@ responses or transfer functions. They are defined by the AES69 standard
 - sofar is tested using continuous integration on
 - Uses a complete definition of the AES69 standard (see references) maintained at [sofa_conventions](https://github.com/pyfar/sofa_conventions)
 
+
 ## Getting Started
 
 The [sofar and SOFA notebook](https://pyfar-gallery.readthedocs.io/en/latest/gallery/interactive/sofar_introduction.html)
@@ -36,7 +37,7 @@ Use pip to install sofar
 
     pip install sofar
 
-(Requires Python 3.9 or higher)
+(Requires Python 3.11 or higher)
 
 If the installation fails, please check out the [help section](https://pyfar-gallery.readthedocs.io/en/latest/help).
 
