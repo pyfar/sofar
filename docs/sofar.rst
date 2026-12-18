@@ -2,18 +2,23 @@ sofar
 =====
 
 .. toctree::
-   :maxdepth: 3
+   :maxdepth: 2
    :hidden:
 
    readme
    api_reference
+   resources/conventions
    contributing
    history
 
 
-Maybe the most complete python package for SOFA files so far.
+Python package for handling SOFA files.
 
-.. grid:: 1 2 2 2
+SOFA files store spatially distributed acoustic data such as head-related
+transfer functions. Sofar can read, create, write, manipulate, and verify SOFA
+files.
+
+.. grid:: 1 2 2 3
     :gutter: 4
 
     .. grid-item-card::
@@ -37,6 +42,17 @@ Maybe the most complete python package for SOFA files so far.
         .. raw:: html
 
             <i class="fa-solid fa-file-lines icon-style"></i>
+
+    .. grid-item-card::
+        :link: conventions_introduction
+        :link-type: ref
+        :text-align: center
+        :padding: 0 0 3 3
+        :header: **SOFA Conventions**
+
+        .. raw:: html
+
+            <i class="fa-solid fa-book-open icon-style"></i>
 
 
     .. grid-item-card::
