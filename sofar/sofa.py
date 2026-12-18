@@ -149,7 +149,10 @@ class Sofa():
                 "only data (e.g., to repair corrupted SOFA data)."))
 
         # convert to numpy array or scalar
-        if not isinstance(value, (str, dict, np.ndarray)) \
+        if isinstance(value, str):
+            if self._convention.get(name, {}).get("type") == "string":
+                value = np.str_(value)
+        elif not isinstance(value, (dict, np.ndarray)) \
                 and name != "protected":
             value = np.atleast_2d(value)
             if value.size == 1:
@@ -356,13 +359,15 @@ class Sofa():
             info_str += key + " : "
             value = getattr(self, key)
 
-            # information for attributes and scalars
-            if self._convention[key]["type"] == "attribute" or value.size == 1:
+            dtype = self._convention[key]["type"]
+            if dtype == "attribute" or (dtype != "string" and value.size == 1):
                 info_str += str(value) + "\n"
-            # information for variables
             else:
-                # get shape and dimension
-                shape = value.shape
+                if dtype == "string":
+                    string_length, shape = (
+                        self._get_size_and_shape_of_string_var(value, key))
+                else:
+                    shape = value.shape
                 dimension = self._dimensions[key]
 
                 # pad shape if required (trailing single dimensions are
@@ -374,13 +379,15 @@ class Sofa():
                 # (not strict, because invalid objects can have more
                 # dimensions than defined and inspect should still work)
                 shape_verbose = "("
-                for s, d in zip(shape, dimension, strict=False):
-                    shape_verbose += f"{d}={s}, "
+                for size, axis in zip(shape, dimension, strict=False):
+                    if dtype == "string" and axis == "S":
+                        size = np.max(string_length)
+                    shape_verbose += f"{axis}={size}, "
 
                 # add shape information
                 info_str += shape_verbose[:-2] + ")\n"
                 # add value information if not too much
-                if value.size < 7:
+                if np.size(value) < 7:
                     info_str += "  " + \
                         str(np.squeeze(value)).replace("\n", "\n  ") + "\n"
 
