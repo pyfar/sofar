@@ -4,12 +4,12 @@ import pytest
 import os
 import json
 
-# load deprecation rules
-base = os.path.join(
-    os.path.dirname(__file__), "..", "sofar", "sofa_conventions", "rules")
+# # load deprecation rules
+# base = os.path.join(
+#     os.path.dirname(__file__), "..", "sofar", "sofa_conventions", "rules")
 
-with open(os.path.join(base, "upgrade.json"), "r") as file:
-    upgrade = json.load(file)
+# with open(os.path.join(base, "upgrade.json"), "r") as file:
+#     upgrade = json.load(file)
 
 # load convention paths
 paths = _get_conventions("paths")
