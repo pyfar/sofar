@@ -47,14 +47,13 @@ If the installation fails, please check out the [help section](https://pyfar-gal
 
 Check out the [contributing guidelines](https://sofar.readthedocs.io/en/stable/contributing.html) if you want to become part of pyfar.
 
-References
-==========
+## References
 
-AES69-2022: *AES standard for file exchange - Spatial acoustic data file
-format*, Audio Engineering Society, Inc., New York, NY, USA.
-(https://www.aes.org/publications/standards/search.cfm?docID=99)
+AES69: *AES standard for file exchange - Spatial acoustic data file
+format*, Audio Engineering Society, Inc., New York, NY, USA. Available from the [AES standards store](
+https://aes.org/publications/standards-store/?action=standardsSearch&search=AES69&date_from=&date_to=&standards=&records=10).
 
-P. Majdak, F. Zotter, F. Brinkmann, J. De Muynke, M. Mihocic, and M.
-Noisternig, "Spatially Oriented Format for Acoustics 2.1: Introduction and
+P. Majdak, F. Zotter, F. Brinkmann, J. De Muynke, M. Mihocic, and M. Noisternig, "Spatially Oriented Format for Acoustics 2.1: Introduction and
 Recent Advances", *J. Audio Eng. Soc.*, vol. 70, no. 7/8, pp. 565-584,
-Jul. 2022. DOI: https://doi.org/10.17743/jaes.2022.0026
+Jul. 2022. DOI: [10.17743/jaes.2022.0026](https://doi.org/10.17743/jaes.2022.0026)
+
