@@ -5,13 +5,15 @@ description = "Maybe the most complete python package for SOFA files so far."
 readme = "README.md"
 license = {file = "LICENSE"}
 requires-python = ">=3.11"
+
 authors = [
-    { name = "The pyfar developers", email = "info@pyfar.org" },
+    { name = "The pyfar developers", email = "info@pyfar.org" }
 ]
 keywords = [
     "acoustics",
     "pyfar",
 ]
+
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
@@ -21,13 +23,15 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
 ]
+
 dependencies = [
-    'netCDF4>=1.7.5',
-    'numpy>=1.14.0',
-    'beautifulsoup4',
-    'requests',
-    'packaging',
+    "netCDF4>=1.7.4",
+    "numpy>=1.14.0",
+    "beautifulsoup4",
+    "requests",
+    "packaging",
 ]
 
 [project.optional-dependencies]
@@ -42,7 +46,7 @@ tests = [
     "pytest",
     "pytest-cov",
     "watchdog",
-    "ruff==0.8.2",
+    "ruff==0.8.3",
     "coverage",
 ]
 docs = [
@@ -50,9 +54,10 @@ docs = [
     "autodocsumm>=0.2.14",
     "pydata-sphinx-theme",
     "sphinx_mdinclude",
-    "sphinx-design",
+    "sphinx-design>=0.8.0",
     "sphinx-favicon",
     "sphinx-reredirects",
+    "sphinx-copybutton",
 ]
 dev = ["sofar[deploy,tests,docs]"]
 
@@ -88,6 +93,7 @@ lint.ignore = [
     "B008",   # Do not perform calls in argument defaults
     "PT018",  # Assertion should be broken down into multiple parts
     "PT019",  # Fixture `_` without value is injected as parameter
+
 ]
 lint.select = [
     "B",      # bugbear extension

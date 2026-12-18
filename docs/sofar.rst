@@ -24,9 +24,8 @@ files.
     .. grid-item-card::
         :link: readme.html
         :text-align: center
-
-        **Getting Started**
-        ^^^^
+        :padding: 0 0 3 3
+        :header: **Getting Started**
 
         .. raw:: html
 
@@ -37,9 +36,8 @@ files.
         :link: api_reference
         :link-type: ref
         :text-align: center
-
-        **API Reference**
-        ^^^^
+        :padding: 0 0 3 3
+        :header: **API Reference**
 
         .. raw:: html
 
@@ -49,9 +47,8 @@ files.
         :link: conventions_introduction
         :link-type: ref
         :text-align: center
-
-        **SOFA Conventions**
-        ^^^^
+        :padding: 0 0 3 3
+        :header: **SOFA Conventions**
 
         .. raw:: html
 
@@ -61,9 +58,8 @@ files.
     .. grid-item-card::
         :link: contributing.html
         :text-align: center
-
-        **Contributing**
-        ^^^^
+        :padding: 0 0 3 3
+        :header: **Contributing**
 
         .. raw:: html
 
@@ -72,9 +68,8 @@ files.
     .. grid-item-card::
         :link: history.html
         :text-align: center
-
-        **History**
-        ^^^^
+        :padding: 0 0 3 3
+        :header: **History**
 
         .. raw:: html
 
