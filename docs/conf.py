@@ -34,6 +34,10 @@ extensions = [
     'sphinx_mdinclude',
 ]
 
+# all cards use the card-header/card-footer directives, so disable the
+# deprecated '^^^'/'+++' separator syntax of sphinx-design
+sd_card_legacy_separators = False
+
 # show tocs for classes and functions of modules using the autodocsumm
 # package
 autodoc_default_options = {'autosummary': True}
