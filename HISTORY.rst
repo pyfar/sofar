@@ -2,8 +2,8 @@
 History
 =======
 
-unreleased
-----------
+1.3.1 (2026-12-21)
+------------------
 
 Fixed
 ^^^^^
@@ -16,7 +16,7 @@ Fixed
 Removed
 ^^^^^^^
 - Removed support for Python versions below 3.11 and netCDF4 versions below 1.7.5 (PR #149)
-- Removed support for sphinx_design for versions below 0.8.0 (PR #158)
+- Removed support for sphinx_design versions below 0.8.0 (PR #158)
 
 Maintenance
 ^^^^^^^^^^^
