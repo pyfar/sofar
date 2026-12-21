@@ -7,6 +7,7 @@ unreleased
 
 Fixed
 ^^^^^
+
 - SOFA attributes and string variables are not always written as netCDF `char` data as required by the SOFA standard. For backwards compatibility and user friendliness, those data can be read even if they are saved as `string` data (PR #149)
 - Fixed card header in sphinx documentation (PR #158)
 - Added functionality to `Sofa.verify` to check if the string dimension `S` is always last for string variables as enforced in the AES69 Standard Section 4.5 (PR #156)
@@ -20,6 +21,7 @@ Removed
 Maintenance
 ^^^^^^^^^^^
 - Update continuous integration for Python 3.14 (PR #159)
+- Catch all warnings for preliminary conventions in tests. These warnings can not be avoided when testing all convention versions and are expected (PR #148).
 
 1.3.0 (2026-08-27)
 ------------------
