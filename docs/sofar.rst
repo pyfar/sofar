@@ -25,8 +25,9 @@ files.
         :link: readme.html
         :text-align: center
 
-        **Getting Started**
-        ^^^^
+        .. card-header::
+
+            **Getting Started**
 
         .. raw:: html
 
@@ -38,8 +39,9 @@ files.
         :link-type: ref
         :text-align: center
 
-        **API Reference**
-        ^^^^
+        .. card-header::
+
+            **API Reference**
 
         .. raw:: html
 
@@ -50,8 +52,9 @@ files.
         :link-type: ref
         :text-align: center
 
-        **SOFA Conventions**
-        ^^^^
+        .. card-header::
+
+            **SOFA Conventions**
 
         .. raw:: html
 
@@ -62,8 +65,9 @@ files.
         :link: contributing.html
         :text-align: center
 
-        **Contributing**
-        ^^^^
+        .. card-header::
+
+            **Contributing**
 
         .. raw:: html
 
@@ -73,8 +77,9 @@ files.
         :link: history.html
         :text-align: center
 
-        **History**
-        ^^^^
+        .. card-header::
+
+            **History**
 
         .. raw:: html
 
