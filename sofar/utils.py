@@ -188,7 +188,7 @@ def equals(sofa_a, sofa_b, verbose=True, exclude=None):
     # check if the keys match
     if set(keys_a) != set(keys_b):
         return _equals_raise_warning(
-            "not identical: sofa_a and sofa_b do not have the ame attributes",
+            "not identical: sofa_a and sofa_b do not have the same attributes",
             verbose)
 
     # compare the data inside the SOFA object
@@ -215,7 +215,7 @@ def equals(sofa_a, sofa_b, verbose=True, exclude=None):
                 npt.assert_allclose(np.squeeze(a), np.squeeze(b))
             except AssertionError:
                 is_identical = _equals_raise_warning(
-                    "not identical: different values for {key}", verbose)
+                    f"not identical: different values for {key}", verbose)
 
         # compare string variables
         elif type_a == "string" and type_b == "string":
@@ -224,7 +224,7 @@ def equals(sofa_a, sofa_b, verbose=True, exclude=None):
                     np.squeeze(a).astype("U") == np.squeeze(b).astype("U"))
             except AssertionError:
                 is_identical = _equals_raise_warning(
-                    "not identical: different values for {key}", verbose)
+                    f"not identical: different values for {key}", verbose)
         else:
             is_identical = _equals_raise_warning(
                 (f"not identical: {key} has different data types "

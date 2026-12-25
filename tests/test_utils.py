@@ -244,7 +244,8 @@ def test_equals_attribute_values(value_a, value_b, attribute, fails):
 
     # compare
     if fails:
-        with pytest.warns(UserWarning):
+        with pytest.warns(
+                UserWarning, match=f"different values for {attribute}"):
             assert not sf.equals(sofa_a, sofa_b)
     else:
         assert sf.equals(sofa_a, sofa_b)
