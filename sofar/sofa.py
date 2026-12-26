@@ -862,9 +862,12 @@ class Sofa():
             data.
 
             ``'write'``
-                All units (e.g. 'meter') must be written be lower case.
+                All units (e.g. 'meter') must be written in lower case and date
+                strings (``GLOBAL_DateCreated``, ``GLOBAL_DateModified``) must
+                follow the format ``'yyyy-mm-dd HH:MM:SS'``.
             ``'read'``
-                Units can contain upper case letters (e.g. 'Meter')
+                Units can contain upper case letters (e.g. 'Meter') and date
+                string formatting is not enforced.
 
             The default is ``'write'``
 
@@ -1303,9 +1306,10 @@ class Sofa():
                             f"{', '.join(ref_dep)} if {key_sofar} is {test}\n")
 
         # ---------------------------------------------------------------------
-        # 7. check write only restrictions: units shall be in lower-case
-        # (could be tested in _verify_unit but this way a more verbose error
-        # message can be generated)
+        # 7. check write only restrictions:
+        # - units shall be in lower-case (could be tested in _verify_unit but
+        #   this way a more verbose error message can be generated)
+        # - date strings shall follow the format yyyy-mm-dd HH:MM:SS
 
         if mode == "write":
             keys = [k for k in self.__dict__.keys() if k.endswith("Units")]
@@ -1315,6 +1319,17 @@ class Sofa():
                     current_error += (f"- {key} is {unit} but must contain "
                                       "only lower case letters when writing "
                                       "SOFA files to disk.\n")
+
+            for key in ("GLOBAL_DateCreated", "GLOBAL_DateModified"):
+                if hasattr(self, key):
+                    date = getattr(self, key)
+                    if isinstance(date, str) and not self._verify_date_string(
+                            date,
+                    ):
+                        current_error += (
+                            f"- {key} is '{date}' but must follow the format "
+                            "'yyyy-mm-dd HH:MM:SS' when writing SOFA files to "
+                            "disk.\n")
 
         if current_error:
             error_msg += "Detected violations of the SOFA convention:\n"
@@ -1356,6 +1371,34 @@ class Sofa():
                     return
                 elif issue_handling == "return":
                     return issues
+
+    @staticmethod
+    def _verify_date_string(date_string):
+        """
+        Check if a date string follows the SOFA format
+        ``yyyy-mm-dd HH:MM:SS``.
+
+        Parameters
+        ----------
+        date_string : str
+            The date string under test.
+
+        Returns
+        -------
+        is_valid : bool
+            ``True`` if `date_string` is a valid date string in the format
+            ``yyyy-mm-dd HH:MM:SS``, ``False`` otherwise.
+        """
+        if not re.fullmatch(
+            r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}",
+            date_string,
+        ):
+            return False
+        try:
+            datetime.strptime(date_string, "%Y-%m-%d %H:%M:%S")
+        except ValueError:
+            return False
+        return True
 
     @staticmethod
     def _verify_value(test, ref, unit_aliases, key):

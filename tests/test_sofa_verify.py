@@ -452,6 +452,54 @@ def test_read_and_write_mode():
         sofa.verify(mode="write")
 
 
+@pytest.mark.parametrize("attr", ["GLOBAL_DateCreated", "GLOBAL_DateModified"])
+@pytest.mark.parametrize(
+    "invalid_date",
+    [
+        "",
+        "2023-07-07",
+        "2023-7-7 10:09:17",
+        "2023-07-07T10:09:17",
+        "07.07.2023 10:09:17",
+        "2023-13-07 10:09:17",
+        "2023-02-29 10:09:17",
+        "2023-07-07 25:00:00",
+        " 2023-07-07 10:09:17 ",
+    ],
+)
+def test_verify_date_strings_invalid(attr, invalid_date):
+    sofa = sf.Sofa("SimpleFreeFieldHRIR")
+    sofa.protected = False
+    setattr(sofa, attr, invalid_date)
+    sofa.protected = True
+
+    # Invalid date format is tolerated in read mode, rejected in write mode
+    assert sofa.verify(mode="read", issue_handling="return") is None
+    with pytest.raises(
+        ValueError,
+        match=f"{attr} is '{invalid_date}' but must follow the format",
+    ):
+        sofa.verify(mode="write")
+
+
+@pytest.mark.parametrize("attr", ["GLOBAL_DateCreated", "GLOBAL_DateModified"])
+@pytest.mark.parametrize(
+    "valid_date",
+    [
+        "2023-07-07 10:09:17",
+        "2024-02-29 23:59:59",
+        "2000-01-01 00:00:00",
+    ],
+)
+def test_verify_date_strings_valid(attr, valid_date):
+    sofa = sf.Sofa("SimpleFreeFieldHRIR")
+    sofa.protected = False
+    setattr(sofa, attr, valid_date)
+    sofa.protected = True
+
+    assert sofa.verify(mode="write", issue_handling="return") is None
+
+
 # 8. check deprecations -------------------------------------------------------
 @pytest.mark.parametrize("file", deprecations)
 def test_deprecations(file):
